@@ -60,23 +60,24 @@
   <!-- Bílé podmenu -->
   <nav class="subnav" aria-label="Navigace">
     <div class="subnav-inner">
-      <a href="#uvod" class="subnav-link active" data-nav="uvod">Úvod</a>
-      <a href="#procvicovani" class="subnav-link" data-nav="procvicovani">Procvičování</a>
-      <a href="#stity" class="subnav-link" data-nav="stity">Štíty a vysvědčení</a>
-      <a href="#napiste" class="subnav-link" data-nav="napiste">Napište nám</a>
-      <a href="#system" class="subnav-link" data-nav="system">O projektu</a>
-      <a href="https://neumime--to.webnode.cz/cenik/" class="subnav-link" target="_blank" rel="noopener">Ceník</a>
+      <a href="#uvod" class="subnav-link active" data-tab="uvod">Úvod</a>
+      <a href="#procvicovani" class="subnav-link" data-tab="procvicovani">Procvičování</a>
+      <a href="#stity" class="subnav-link" data-tab="stity">Štíty a vysvědčení</a>
+      <a href="#napiste" class="subnav-link" data-tab="napiste">Napište nám</a>
+      <a href="#cenik" class="subnav-link" data-tab="cenik">Ceník</a>
+      <a href="#system" class="subnav-link" data-tab="system">O projektu</a>
       <a href="https://neumime--to.webnode.cz/" class="subnav-link subnav-right-link" target="_blank" rel="noopener">Webnode web</a>
     </div>
   </nav>
 
   <!-- Boční modrá záložka NAPIŠTE NÁM -->
-  <a href="#napiste" class="side-contact-tab" title="Napište nám (okamžitá AI odpověď na e-mail)">
+  <a href="#napiste" class="side-contact-tab" data-tab="napiste" title="Napište nám (okamžitá AI odpověď na e-mail)">
     NAPIŠTE NÁM
   </a>
 
   <main class="page-wrap">
-    <!-- 1. UVÍTACÍ KARTA -->
+    <!-- PODKARTA 1: ÚVOD (uvítací karta + stručné představení) -->
+    <div class="tab-view active" data-view="uvod">
     <section id="uvod" class="panel welcome-panel">
       <div class="welcome-main">
         <h1 class="welcome-heading">Vítejte v <span class="brand-gold">Neumíme</span> to</h1>
@@ -131,7 +132,35 @@
       </div>
     </section>
 
-    <!-- 2. PROCVIČOVÁNÍ -->
+    <section class="panel home-quick-panel">
+      <div class="section-head" style="margin-bottom: 12px;">
+        <div>
+          <h2>Vyber si, co dnes pokazíš</h2>
+          <p class="muted">Klikni na libovolný z 11 předmětů nahoře nebo přejdi rovnou na jednu z podkaret.</p>
+        </div>
+      </div>
+      <div class="home-quick-grid">
+        <a href="#procvicovani" class="quick-box" data-tab="procvicovani">
+          <strong>Procvičování (114+ otázek)</strong>
+          <span>Rozhodovačka, doplňovačka i/y i 30s bleskovka napříč všemi předměty.</span>
+        </a>
+        <a href="#stity" class="quick-box" data-tab="stity">
+          <strong>Štíty a vysvědčení</strong>
+          <span>Přehled dokončených sad, získaných rezavých štítů a tisknutelné vysvědčení.</span>
+        </a>
+        <a href="#napiste" class="quick-box" data-tab="napiste">
+          <strong>Napište nám (AI odpověď)</strong>
+          <span>Pošli dotaz nebo stížnost na pětku. Prof. Tučňák ti ihned odepíše na e-mail.</span>
+        </a>
+      </div>
+    </section>
+    </div>
+
+    <!-- PODKARTA 2: PROCVIČOVÁNÍ -->
+    <div class="tab-view" data-view="procvicovani">
+    <section class="panel mini-subjects-panel">
+      <div class="mini-subjects-row" id="miniSubjectsBar"></div>
+    </section>
     <section id="procvicovani" class="panel practice-panel">
       <div class="practice-head">
         <div class="practice-title-block">
@@ -168,8 +197,10 @@
       <!-- Hlavní plocha úlohy -->
       <div class="stage" id="exerciseStage"></div>
     </section>
+    </div>
 
-    <!-- 3. ŠTÍTY A VYSVĚDČENÍ -->
+    <!-- PODKARTA 3: ŠTÍTY A VYSVĚDČENÍ -->
+    <div class="tab-view" data-view="stity">
     <section id="stity" class="panel">
       <div class="section-head">
         <div>
@@ -210,13 +241,15 @@
           <span id="reportVerdict">Celkové hodnocení: zatím bez dokončené sady.</span>
           <div class="report-btns">
             <button type="button" class="primary-btn" id="printReportBtn">Vytisknout vysvědčení</button>
-            <a href="https://neumime--to.webnode.cz/napis/" target="_blank" rel="noopener" class="flat-btn">Napsat stížnost</a>
+            <a href="#napiste" data-tab="napiste" class="flat-btn">Napsat stížnost</a>
           </div>
         </div>
       </div>
     </section>
+    </div>
 
-    <!-- 4. NAPIŠTE NÁM (DOTAZNÍK S AI ODPOVĚDÍ NA E-MAIL) -->
+    <!-- PODKARTA 4: NAPIŠTE NÁM (DOTAZNÍK S AI ODPOVĚDÍ NA E-MAIL) -->
+    <div class="tab-view" data-view="napiste">
     <section id="napiste" class="panel contact-panel">
       <div class="section-head">
         <div>
@@ -272,8 +305,35 @@
 
       <div id="contactResult" class="contact-result" hidden></div>
     </section>
+    </div>
 
-    <!-- 5. PŘEDSTAVENÍ SYSTÉMU (věcný parodický styl inspirovaný školním portálem) -->
+    <!-- PODKARTA 5: CENÍK -->
+    <div class="tab-view" data-view="cenik">
+    <section id="cenik" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Ceník licencí a pětek</h2>
+          <p class="muted">Parodický ceník pro jednotlivce, třídy i zoufalé učitelské sbory. Všechno na webu je ve skutečnosti zdarma.</p>
+        </div>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-row"><div><strong>Licence Záškolák (Zdarma)</strong><span>Neomezené množství hrubek, 0 štítů a garantovaný zmatek před testem.</span></div><b>0 Kč</b></div>
+        <div class="price-row"><div><strong>Školní katastrofa (1 třída)</strong><span>Pro 30 žáků: hromadné snížení průměru třídy pod 4,50.</span></div><b>1 svačina</b></div>
+        <div class="price-row"><div><strong>Rezavý štít hanby</strong><span>Oficiální digitální odznak za to, že jsi to alespoň otevřel.</span></div><b>49 Kč</b></div>
+        <div class="price-row"><div><strong>Náhradní nervy pro učitele</strong><span>Nutný doplněk po opravě prvních 10 diktátů z Neumíme to.</span></div><b>800 Kč</b></div>
+        <div class="price-row"><div><strong>Balíček Propadlík PRO</strong><span>Automatické výmluvy pro rodiče a VIP místo v zadní lavici.</span></div><b>999 Kč</b></div>
+        <div class="price-row"><div><strong>Rozbitá křída a suchý fix</strong><span>Kompletní výbava k tabuli, aby nešlo nic zapsat ani smazat.</span></div><b>1 600 Kč</b></div>
+        <div class="price-row"><div><strong>Expresní reparát v srpnu</strong><span>Individuální doučování, ze kterého zapomeneš i malou násobilku.</span></div><b>2 400 Kč</b></div>
+        <div class="price-row"><div><strong>Celá škola (Ultimate Chaos)</strong><span>Všechny předměty, nulové výsledky a ředitelské volno v ceně.</span></div><b>Na dotaz</b></div>
+      </div>
+      <div style="margin-top: 16px;">
+        <a href="#napiste" data-tab="napiste" class="primary-btn">Objednat (napsat Prof. Tučňákovi)</a>
+      </div>
+    </section>
+    </div>
+
+    <!-- PODKARTA 6: O PROJEKTU -->
+    <div class="tab-view" data-view="system">
     <section id="system" class="panel info-panel">
       <h2>Neumíme to: představení systému</h2>
 
@@ -333,10 +393,11 @@
         </div>
         <div class="info-body">
           <h3>Slabý autorský tým</h3>
-          <p>Za projektem stojí <strong>Houbička</strong> a vybraní recenzenti z Bohnic. Pokud chceš navrhnout vlastní záludnou otázku nebo nahlásit, že něco omylem dává smysl, napiš přes formulář na hlavním webu.</p>
+          <p>Za projektem stojí <strong>Houbička</strong> a vybraní recenzenti z Bohnic. Pokud chceš navrhnout vlastní záludnou otázku nebo nahlásit, že něco omylem dává smysl, napiš přes podkartu <a href="#napiste" data-tab="napiste">Napište nám</a>.</p>
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <!-- Patička -->
@@ -344,10 +405,11 @@
     <div class="footer-inner">
       <div class="footer-col">
         <h4>O projektu</h4>
-        <a href="#uvod">Úvodní přehled</a>
-        <a href="#procvicovani">Procvičování</a>
-        <a href="#stity">Štíty a vysvědčení</a>
-        <a href="https://neumime--to.webnode.cz/o-nas/" target="_blank" rel="noopener">O nás</a>
+        <a href="#uvod" data-tab="uvod">Úvodní přehled</a>
+        <a href="#procvicovani" data-tab="procvicovani">Procvičování</a>
+        <a href="#stity" data-tab="stity">Štíty a vysvědčení</a>
+        <a href="#cenik" data-tab="cenik">Ceník licencí</a>
+        <a href="#system" data-tab="system">O projektu</a>
       </div>
       <div class="footer-col">
         <h4>Hlavní předměty</h4>
@@ -359,9 +421,9 @@
       </div>
       <div class="footer-col">
         <h4>Kontakt a odkazy</h4>
+        <a href="#napiste" data-tab="napiste">Napište nám (AI odpověď)</a>
         <a href="https://neumime--to.webnode.cz/" target="_blank" rel="noopener">Hlavní web (Webnode)</a>
-        <a href="https://neumime--to.webnode.cz/napis/" target="_blank" rel="noopener">Napište nám</a>
-        <a href="https://neumime--to.webnode.cz/cenik/" target="_blank" rel="noopener">Ceník licencí</a>
+        <a href="https://neumime--to.webnode.cz/napis/" target="_blank" rel="noopener">Klasický formulář (Webnode)</a>
       </div>
     </div>
     <div class="footer-legal">
