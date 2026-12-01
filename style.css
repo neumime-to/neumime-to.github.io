@@ -1007,6 +1007,83 @@ a:hover {
   gap: 8px;
 }
 
+/* 4. Dotazník / Napište nám */
+.contact-form {
+  display: grid;
+  gap: 14px;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field-group {
+  display: grid;
+  gap: 5px;
+}
+
+.field-group label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--topbar);
+}
+
+.field-group input,
+.field-group select,
+.field-group textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cfd7df;
+  border-radius: 5px;
+  font-size: 0.93rem;
+  font-family: inherit;
+  color: var(--text);
+  background: #ffffff;
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(41, 151, 216, 0.18);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.contact-result {
+  margin-top: 16px;
+  padding: 15px 17px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-sub);
+  white-space: pre-line;
+  font-size: 0.92rem;
+}
+
+.contact-result.ok {
+  border-left: 4px solid var(--good);
+  background: #f3fbf6;
+}
+
+.contact-result.err {
+  border-left: 4px solid var(--bad);
+  background: #fdf3f3;
+}
+
+.contact-result-head {
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--topbar);
+}
+
 /* 4. Představení systému */
 .info-panel h2 {
   margin: 0 0 20px;
@@ -1224,6 +1301,7 @@ a:hover {
 
   .options-grid,
   .report-grid,
+  .contact-row,
   .footer-inner {
     grid-template-columns: 1fr;
   }
