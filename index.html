@@ -150,7 +150,7 @@
         </a>
         <a href="#napiste" class="quick-box" data-tab="napiste">
           <strong>Napište nám (AI odpověď)</strong>
-          <span>Pošli dotaz nebo stížnost na pětku. Prof. Tučňák ti ihned odepíše na e-mail.</span>
+          <span>Pošli dotaz nebo stížnost na pětku. Prof. Tučňák ti ihned odpoví přímo na stránce.</span>
         </a>
       </div>
     </section>
@@ -248,13 +248,13 @@
     </section>
     </div>
 
-    <!-- PODKARTA 4: NAPIŠTE NÁM (DOTAZNÍK S AI ODPOVĚDÍ NA E-MAIL) -->
+    <!-- PODKARTA 4: NAPIŠTE NÁM (AI ODPOVĚĎ PŘÍMO NA STRÁNCE) -->
     <div class="tab-view" data-view="napiste">
     <section id="napiste" class="panel contact-panel">
       <div class="section-head">
         <div>
-          <h2>Napište nám (AI odpověď na e-mail)</h2>
-          <p class="muted">Pošli dotaz, stížnost na pětku nebo nápad na novou otázku. Prof. Tučňák (AI) ti ihned odpoví na zadaný e-mail a autor webu dostane upozornění.</p>
+          <h2>Napište nám (AI odpověď přímo na stránce)</h2>
+          <p class="muted">Pošli dotaz, stížnost na pětku nebo nápad na novou otázku. Prof. Tučňák (AI) ti ihned zobrazí celou odpověď přímo tady na stránce — žádné e-maily se neposílají.</p>
         </div>
       </div>
 
@@ -265,40 +265,35 @@
             <input type="text" id="contactName" maxlength="60" placeholder="Houbička" required />
           </div>
           <div class="field-group">
-            <label for="contactEmail">Tvůj e-mail (kam přijde odpověď)</label>
-            <input type="email" id="contactEmail" maxlength="120" placeholder="jmeno@example.cz" required />
+            <label for="contactTopic">Předmět nebo téma</label>
+            <select id="contactTopic">
+              <option value="Stížnost na pětku">Stížnost na pětku</option>
+              <option value="Nápad na novou otázku">Nápad na novou otázku</option>
+              <option value="Čeština">Čeština</option>
+              <option value="Matematika">Matematika</option>
+              <option value="Angličtina">Angličtina</option>
+              <option value="Informatika">Informatika</option>
+              <option value="Biologie">Biologie</option>
+              <option value="Němčina">Němčina</option>
+              <option value="Zeměpis">Zeměpis</option>
+              <option value="Chemie">Chemie</option>
+              <option value="Dějepis">Dějepis</option>
+              <option value="Fyzika">Fyzika</option>
+              <option value="ZSV">ZSV</option>
+            </select>
           </div>
         </div>
 
         <div class="field-group">
-          <label for="contactTopic">Předmět nebo téma</label>
-          <select id="contactTopic">
-            <option value="Stížnost na pětku">Stížnost na pětku</option>
-            <option value="Nápad na novou otázku">Nápad na novou otázku</option>
-            <option value="Čeština">Čeština</option>
-            <option value="Matematika">Matematika</option>
-            <option value="Angličtina">Angličtina</option>
-            <option value="Informatika">Informatika</option>
-            <option value="Biologie">Biologie</option>
-            <option value="Němčina">Němčina</option>
-            <option value="Zeměpis">Zeměpis</option>
-            <option value="Chemie">Chemie</option>
-            <option value="Dějepis">Dějepis</option>
-            <option value="Fyzika">Fyzika</option>
-            <option value="ZSV">ZSV</option>
-          </select>
-        </div>
-
-        <div class="field-group">
           <label for="contactMessage">Zpráva / dotaz</label>
-          <textarea id="contactMessage" rows="4" maxlength="1500" placeholder="Napiš, s čím si nevíš rady (my taky ne, ale Prof. Tučňák ti odpoví)..." required></textarea>
+          <textarea id="contactMessage" rows="4" maxlength="1500" placeholder="Napiš, s čím si nevíš rady (my taky ne, ale Prof. Tučňák ti hned odpoví)..." required></textarea>
         </div>
 
         <!-- Skryté anti-spam pole -->
         <input type="text" id="contactWebsite" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;" aria-hidden="true" />
 
         <div class="contact-actions">
-          <button type="submit" class="primary-btn" id="contactSubmitBtn">Odeslat a získat AI odpověď</button>
+          <button type="submit" class="primary-btn" id="contactSubmitBtn">Zeptat se Prof. Tučňáka</button>
           <a href="https://neumime--to.webnode.cz/napis/" target="_blank" rel="noopener" class="flat-btn">Klasický formulář na Webnode</a>
         </div>
       </form>
