@@ -2,8 +2,8 @@
   "use strict";
 
   const STORAGE_KEY = "neumime_to_houbicka_v2";
-  // Po nasazení Google Apps Script Webové aplikace sem vložíme její URL (https://script.google.com/macros/s/.../exec)
-  const AI_WEBAPP_URL = "";
+  // Nasazená Google Apps Script Webová aplikace pro okamžité AI odpovídání na e-mail
+  const AI_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzYF70geKj2dU0Zs6WzEk6Q_j_kLQUgdmTH0W3-yfvNYYkEfR3Ck6fHBixnCDS1qm5i/exec";
 
   // 11 předmětů, všechny ikony jsou 100 % původní line-art SVG se zlatým detailem
   const SUBJECTS = [
