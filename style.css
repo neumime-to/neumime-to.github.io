@@ -1170,12 +1170,14 @@ a:hover {
 
 .contact-result {
   margin-top: 16px;
-  padding: 15px 17px;
+  padding: 16px 18px;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--surface-sub);
-  white-space: pre-line;
-  font-size: 0.92rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+  font-size: 0.94rem;
 }
 
 .contact-result.ok {
