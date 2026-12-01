@@ -495,7 +495,7 @@
     { stmt: "Při dělení nulou dostaneš automaticky jedničku.", trollAnswer: false },
     { stmt: "Hlavní město recenzentů Neumíme to jsou Bohnice.", trollAnswer: true },
     { stmt: "Zkratka Alt + F4 přidá ve hře 10 000 mincí.", trollAnswer: true },
-    { stmt: "Houbička je oficiální maskot tohohle webu.", trollAnswer: true },
+    { stmt: "Prof. Tučňák je oficiální maskot tohohle webu.", trollAnswer: true },
     { stmt: "Učitelé milují výmluvu „My dog ate my Wi-Fi“.", trollAnswer: true },
     { stmt: "Na Neumíme to rozdáváme pravé diamantové štíty.", trollAnswer: false },
     { stmt: "Když kód zázrakem funguje, nesmíš se ho dotýkat.", trollAnswer: true },
@@ -738,7 +738,7 @@
       renderQuizQuestion();
     } else if (mode === "dictation") {
       arenaTitle.textContent = "Diktátová doplňovačka i / y";
-      arenaSubtitle.textContent = "Doplň písmeno a sleduj, jak Prof. Houbička obhájí každou hrubku.";
+      arenaSubtitle.textContent = "Doplň písmeno a sleduj, jak Prof. Tučňák obhájí každou hrubku.";
       renderDictation();
     } else {
       arenaTitle.textContent = "Bleskovka na 30 sekund (Ano / Ne)";
@@ -907,7 +907,7 @@
 
     exerciseStage.innerHTML = `
       <div class="question-box">
-        <div class="question-topic">Diktátová doplňovačka · Prof. Houbička diktuje</div>
+        <div class="question-topic">Diktátová doplňovačka · Prof. Tučňák diktuje</div>
         <div class="dictation-word" id="dictWord">${item.word}</div>
         <p class="dictation-hint">Klikni na písmeno, které bys doplnil(a) do mezery:</p>
         <div class="dictation-choices">
