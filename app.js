@@ -2,6 +2,8 @@
   "use strict";
 
   const STORAGE_KEY = "neumime_to_houbicka_v2";
+  // Po nasazení Google Apps Script Webové aplikace sem vložíme její URL (https://script.google.com/macros/s/.../exec)
+  const AI_WEBAPP_URL = "";
 
   // 11 předmětů, všechny ikony jsou 100 % původní line-art SVG se zlatým detailem
   const SUBJECTS = [
@@ -944,6 +946,72 @@
   document.querySelectorAll("footer [data-jump-subject]").forEach((link) => {
     link.addEventListener("click", () => selectSubject(link.dataset.jumpSubject, true));
   });
+
+  // Formulář Napište nám (AI odpověď na e-mail přes Apps Script WebApp)
+  const aiContactForm = document.getElementById("aiContactForm");
+  const contactName = document.getElementById("contactName");
+  const contactEmail = document.getElementById("contactEmail");
+  const contactTopic = document.getElementById("contactTopic");
+  const contactMessage = document.getElementById("contactMessage");
+  const contactWebsite = document.getElementById("contactWebsite");
+  const contactSubmitBtn = document.getElementById("contactSubmitBtn");
+  const contactResult = document.getElementById("contactResult");
+
+  if (contactName && !contactName.value) {
+    contactName.value = appState.nickname || "Houbička";
+  }
+
+  if (aiContactForm) {
+    aiContactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: contactName.value.trim(),
+        email: contactEmail.value.trim(),
+        topic: contactTopic.value,
+        message: contactMessage.value.trim(),
+        website: contactWebsite ? contactWebsite.value : ""
+      };
+
+      if (!AI_WEBAPP_URL) {
+        contactResult.hidden = false;
+        contactResult.className = "contact-result err";
+        contactResult.innerHTML = `<div class="contact-result-head">AI odpovídání ještě čeká na nasazení URL z Apps Scriptu</div>Dokonči prosím krok „Implementovat → Webová aplikace“ v Apps Scriptu a pošli URL, aby se formulář propojil. Do té doby můžeš použít tlačítko „Klasický formulář na Webnode“.`;
+        return;
+      }
+
+      contactSubmitBtn.disabled = true;
+      contactSubmitBtn.textContent = "Prof. Tučňák přemýšlí...";
+      contactResult.hidden = true;
+
+      try {
+        const res = await fetch(AI_WEBAPP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        contactResult.hidden = false;
+        if (data && data.ok) {
+          contactResult.className = "contact-result ok";
+          contactResult.innerHTML = `<div class="contact-result-head">Odpověď od Prof. Tučňáka (odesláno i na ${payload.email})</div>`;
+          const replyNode = document.createElement("div");
+          replyNode.textContent = data.reply || "Zpráva byla úspěšně odeslána!";
+          contactResult.appendChild(replyNode);
+          contactMessage.value = "";
+        } else {
+          contactResult.className = "contact-result err";
+          contactResult.textContent = (data && data.error) || "Nepodařilo se odeslat zprávu.";
+        }
+      } catch (_) {
+        contactResult.hidden = false;
+        contactResult.className = "contact-result err";
+        contactResult.textContent = "Nepodařilo se spojit s AI službou. Zkus to za chvíli nebo použij formulář na Webnode.";
+      } finally {
+        contactSubmitBtn.disabled = false;
+        contactSubmitBtn.textContent = "Odeslat a získat AI odpověď";
+      }
+    });
+  }
 
   // Start
   renderSubjects();
