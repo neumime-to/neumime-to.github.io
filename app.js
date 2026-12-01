@@ -327,6 +327,7 @@
 
   // DOM prvky
   const subjectsGrid = document.getElementById("subjectsGrid");
+  const miniSubjectsBar = document.getElementById("miniSubjectsBar");
   const switcherBtn = document.getElementById("switcherBtn");
   const switcherMenu = document.getElementById("switcherMenu");
   const searchInput = document.getElementById("searchInput");
@@ -421,6 +422,24 @@
     }
   }
 
+  const VALID_TABS = ["uvod", "procvicovani", "stity", "napiste", "cenik", "system"];
+  let activeTab = "uvod";
+
+  function switchTab(tabId, updateHash = true) {
+    const target = VALID_TABS.includes(tabId) ? tabId : "uvod";
+    activeTab = target;
+    document.querySelectorAll(".tab-view").forEach((view) => {
+      view.classList.toggle("active", view.dataset.view === target);
+    });
+    document.querySelectorAll(".subnav-link[data-tab]").forEach((link) => {
+      link.classList.toggle("active", link.dataset.tab === target);
+    });
+    if (updateHash && window.location.hash !== `#${target}`) {
+      history.replaceState(null, "", `#${target}`);
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
   function renderSubjects() {
     subjectsGrid.innerHTML = SUBJECTS.map((s) => `
       <button type="button" class="subject-tile ${s.id === currentSubjectId ? "active" : ""}" data-subject="${s.id}" role="listitem" title="${s.name} (${s.questions.length} otázek)">
@@ -428,6 +447,14 @@
         <span class="subject-label">${s.name}</span>
       </button>
     `).join("");
+
+    if (miniSubjectsBar) {
+      miniSubjectsBar.innerHTML = SUBJECTS.map((s) => `
+        <button type="button" class="mini-subj-btn ${s.id === currentSubjectId ? "active" : ""}" data-subject="${s.id}">
+          ${s.name} (${s.questions.length})
+        </button>
+      `).join("");
+    }
 
     switcherMenu.innerHTML = SUBJECTS.map((s) => `
       <button type="button" class="switcher-item" data-subject="${s.id}">
@@ -480,13 +507,13 @@
     }
   }
 
-  function selectSubject(id, shouldScroll = false) {
+  function selectSubject(id, openPracticeTab = false) {
     currentSubjectId = id;
     selectedTopic = "all";
     renderSubjects();
     startMode(currentMode);
-    if (shouldScroll) {
-      document.getElementById("procvicovani").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (openPracticeTab) {
+      switchTab("procvicovani");
     }
   }
 
@@ -819,6 +846,13 @@
       const idx = SUBJECTS.findIndex((s) => s.id === currentSubjectId);
       selectSubject(SUBJECTS[(idx + 1) % SUBJECTS.length].id, false);
     });
+    const repLink = exerciseStage.querySelector('a[href="#stity"]');
+    if (repLink) {
+      repLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchTab("stity");
+      });
+    }
   }
 
   // Vyhledávání napříč všemi 11 předměty a 110+ otázkami
@@ -861,6 +895,31 @@
     if (tile) selectSubject(tile.dataset.subject, true);
   });
 
+  if (miniSubjectsBar) {
+    miniSubjectsBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-subject]");
+      if (btn) selectSubject(btn.dataset.subject, false);
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    const tabTrigger = e.target.closest("[data-tab]");
+    if (tabTrigger) {
+      e.preventDefault();
+      switchTab(tabTrigger.dataset.tab);
+    }
+  });
+
+  document.getElementById("brandHome").addEventListener("click", (e) => {
+    e.preventDefault();
+    switchTab("uvod");
+  });
+
+  window.addEventListener("hashchange", () => {
+    const hash = window.location.hash.replace("#", "");
+    if (VALID_TABS.includes(hash)) switchTab(hash, false);
+  });
+
   switcherBtn.addEventListener("click", () => {
     const open = switcherMenu.hidden;
     switcherMenu.hidden = !open;
@@ -886,7 +945,7 @@
       selectedTopic = item.dataset.topic || "all";
       renderSubjects();
       startMode("quiz");
-      document.getElementById("procvicovani").scrollIntoView({ behavior: "smooth", block: "start" });
+      switchTab("procvicovani");
     }
   });
 
@@ -1017,4 +1076,6 @@
   renderSubjects();
   renderProfileAndTables();
   startMode("quiz");
+  const initialHash = window.location.hash.replace("#", "");
+  switchTab(VALID_TABS.includes(initialHash) ? initialHash : "uvod", false);
 })();
