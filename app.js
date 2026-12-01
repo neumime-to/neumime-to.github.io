@@ -2,8 +2,8 @@
   "use strict";
 
   const STORAGE_KEY = "neumime_to_houbicka_v2";
-  // Nasazená Google Apps Script Webová aplikace pro okamžité AI odpovídání na e-mail
-  const AI_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzYF70geKj2dU0Zs6WzEk6Q_j_kLQUgdmTH0W3-yfvNYYkEfR3Ck6fHBixnCDS1qm5i/exec";
+  // Serverová proxy URL pro AI odpovědi přímo na stránce (bez posílání e-mailů a bez vystavení API klíče v prohlížeči)
+  const AI_PROXY_URL = "";
 
   // 11 předmětů, všechny ikony jsou 100 % původní line-art SVG se zlatým detailem
   const SUBJECTS = [
@@ -1006,10 +1006,9 @@
     link.addEventListener("click", () => selectSubject(link.dataset.jumpSubject, true));
   });
 
-  // Formulář Napište nám (AI odpověď na e-mail přes Apps Script WebApp)
+  // Formulář Napište nám (AI odpověď pouze přímo na stránce, bez posílání e-mailů)
   const aiContactForm = document.getElementById("aiContactForm");
   const contactName = document.getElementById("contactName");
-  const contactEmail = document.getElementById("contactEmail");
   const contactTopic = document.getElementById("contactTopic");
   const contactMessage = document.getElementById("contactMessage");
   const contactWebsite = document.getElementById("contactWebsite");
@@ -1025,16 +1024,15 @@
       e.preventDefault();
       const payload = {
         name: contactName.value.trim(),
-        email: contactEmail.value.trim(),
         topic: contactTopic.value,
         message: contactMessage.value.trim(),
         website: contactWebsite ? contactWebsite.value : ""
       };
 
-      if (!AI_WEBAPP_URL) {
+      if (!AI_PROXY_URL) {
         contactResult.hidden = false;
         contactResult.className = "contact-result err";
-        contactResult.innerHTML = `<div class="contact-result-head">AI odpovídání ještě čeká na nasazení URL z Apps Scriptu</div>Dokonči prosím krok „Implementovat → Webová aplikace“ v Apps Scriptu a pošli URL, aby se formulář propojil. Do té doby můžeš použít tlačítko „Klasický formulář na Webnode“.`;
+        contactResult.innerHTML = `<div class="contact-result-head">AI odpovídání čeká na napojení bezpečného serveru</div>Z bezpečnostních důvodů není API klíč uložen přímo ve veřejném kódu na GitHubu. Jakmile připojíme serverovou proxy (bez posílání e-mailů), Prof. Tučňák ti tu hned odpoví v plném znění.`;
         return;
       }
 
@@ -1043,31 +1041,31 @@
       contactResult.hidden = true;
 
       try {
-        const res = await fetch(AI_WEBAPP_URL, {
+        const res = await fetch(AI_PROXY_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
         const data = await res.json();
         contactResult.hidden = false;
-        if (data && data.ok) {
+        if (data && data.ok && data.reply) {
           contactResult.className = "contact-result ok";
-          contactResult.innerHTML = `<div class="contact-result-head">Odpověď od Prof. Tučňáka (odesláno i na ${payload.email})</div>`;
+          contactResult.innerHTML = `<div class="contact-result-head">Odpověď od Prof. Tučňáka</div>`;
           const replyNode = document.createElement("div");
-          replyNode.textContent = data.reply || "Zpráva byla úspěšně odeslána!";
+          replyNode.textContent = data.reply;
           contactResult.appendChild(replyNode);
           contactMessage.value = "";
         } else {
           contactResult.className = "contact-result err";
-          contactResult.textContent = (data && data.error) || "Nepodařilo se odeslat zprávu.";
+          contactResult.textContent = (data && data.error) || "Nepodařilo se získat odpověď.";
         }
       } catch (_) {
         contactResult.hidden = false;
         contactResult.className = "contact-result err";
-        contactResult.textContent = "Nepodařilo se spojit s AI službou. Zkus to za chvíli nebo použij formulář na Webnode.";
+        contactResult.textContent = "Nepodařilo se spojit s AI službou. Zkus to prosím za chvilku.";
       } finally {
         contactSubmitBtn.disabled = false;
-        contactSubmitBtn.textContent = "Odeslat a získat AI odpověď";
+        contactSubmitBtn.textContent = "Zeptat se Prof. Tučňáka";
       }
     });
   }
