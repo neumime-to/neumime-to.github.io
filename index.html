@@ -63,6 +63,7 @@
       <a href="#uvod" class="subnav-link active" data-nav="uvod">Úvod</a>
       <a href="#procvicovani" class="subnav-link" data-nav="procvicovani">Procvičování</a>
       <a href="#stity" class="subnav-link" data-nav="stity">Štíty a vysvědčení</a>
+      <a href="#napiste" class="subnav-link" data-nav="napiste">Napište nám</a>
       <a href="#system" class="subnav-link" data-nav="system">O projektu</a>
       <a href="https://neumime--to.webnode.cz/cenik/" class="subnav-link" target="_blank" rel="noopener">Ceník</a>
       <a href="https://neumime--to.webnode.cz/" class="subnav-link subnav-right-link" target="_blank" rel="noopener">Webnode web</a>
@@ -70,7 +71,7 @@
   </nav>
 
   <!-- Boční modrá záložka NAPIŠTE NÁM -->
-  <a href="https://neumime--to.webnode.cz/napis/" class="side-contact-tab" target="_blank" rel="noopener" title="Napište nám (přijde e-mailové upozornění)">
+  <a href="#napiste" class="side-contact-tab" title="Napište nám (okamžitá AI odpověď na e-mail)">
     NAPIŠTE NÁM
   </a>
 
@@ -215,7 +216,64 @@
       </div>
     </section>
 
-    <!-- 4. PŘEDSTAVENÍ SYSTÉMU (věcný parodický styl inspirovaný školním portálem) -->
+    <!-- 4. NAPIŠTE NÁM (DOTAZNÍK S AI ODPOVĚDÍ NA E-MAIL) -->
+    <section id="napiste" class="panel contact-panel">
+      <div class="section-head">
+        <div>
+          <h2>Napište nám (AI odpověď na e-mail)</h2>
+          <p class="muted">Pošli dotaz, stížnost na pětku nebo nápad na novou otázku. Prof. Tučňák (AI) ti ihned odpoví na zadaný e-mail a autor webu dostane upozornění.</p>
+        </div>
+      </div>
+
+      <form id="aiContactForm" class="contact-form">
+        <div class="contact-row">
+          <div class="field-group">
+            <label for="contactName">Jméno nebo přezdívka</label>
+            <input type="text" id="contactName" maxlength="60" placeholder="Houbička" required />
+          </div>
+          <div class="field-group">
+            <label for="contactEmail">Tvůj e-mail (kam přijde odpověď)</label>
+            <input type="email" id="contactEmail" maxlength="120" placeholder="jmeno@example.cz" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="contactTopic">Předmět nebo téma</label>
+          <select id="contactTopic">
+            <option value="Stížnost na pětku">Stížnost na pětku</option>
+            <option value="Nápad na novou otázku">Nápad na novou otázku</option>
+            <option value="Čeština">Čeština</option>
+            <option value="Matematika">Matematika</option>
+            <option value="Angličtina">Angličtina</option>
+            <option value="Informatika">Informatika</option>
+            <option value="Biologie">Biologie</option>
+            <option value="Němčina">Němčina</option>
+            <option value="Zeměpis">Zeměpis</option>
+            <option value="Chemie">Chemie</option>
+            <option value="Dějepis">Dějepis</option>
+            <option value="Fyzika">Fyzika</option>
+            <option value="ZSV">ZSV</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="contactMessage">Zpráva / dotaz</label>
+          <textarea id="contactMessage" rows="4" maxlength="1500" placeholder="Napiš, s čím si nevíš rady (my taky ne, ale Prof. Tučňák ti odpoví)..." required></textarea>
+        </div>
+
+        <!-- Skryté anti-spam pole -->
+        <input type="text" id="contactWebsite" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;" aria-hidden="true" />
+
+        <div class="contact-actions">
+          <button type="submit" class="primary-btn" id="contactSubmitBtn">Odeslat a získat AI odpověď</button>
+          <a href="https://neumime--to.webnode.cz/napis/" target="_blank" rel="noopener" class="flat-btn">Klasický formulář na Webnode</a>
+        </div>
+      </form>
+
+      <div id="contactResult" class="contact-result" hidden></div>
+    </section>
+
+    <!-- 5. PŘEDSTAVENÍ SYSTÉMU (věcný parodický styl inspirovaný školním portálem) -->
     <section id="system" class="panel info-panel">
       <h2>Neumíme to: představení systému</h2>
 
